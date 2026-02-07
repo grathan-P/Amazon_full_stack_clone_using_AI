@@ -1,0 +1,16 @@
+{
+  "name": "ecommerce-backend",
+  "version": "1.0.0",
+  "description": "JSON Server backend for ecommerce mock data",
+  "main": "index.js",
+  "scripts": {
+    "start": "json-server --watch db.json --port 5002",
+    "dev": "json-server --watch db.json --port 5002"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "json-server": "^0.17.4"
+  }
+}
