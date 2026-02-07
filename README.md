@@ -31,26 +31,75 @@ This project is a complete e-commerce platform with:
 amazon full stack clone/
 ├── frontend/
 │   ├── public/              # Static assets
+│   │   └── images/          # Public images (box categories)
+│   ├── images/              # Product images (organized by categories)
+│   │   ├── box2.jpg
+│   │   ├── box3/            # Category 3 images (box3_1.jpg - box3_4.jpg)
+│   │   ├── box4/            # Category 4 images (box4_1.jpg - box4_4.jpg)
+│   │   ├── box5/            # Category 5 images (box5_1.jpg - box5_4.jpg)
+│   │   ├── box6/            # Category 6 images (b61.jpg - b64.jpg)
+│   │   ├── box7/            # Category 7 images (b71.jpg - b74.jpg)
+│   │   ├── box8/            # Category 8 images (b81.jpg - b84.jpg)
+│   │   ├── box9/            # Category 9 images (b91.jpg - b94.jpg)
+│   │   └── hero/            # Hero slider images
+│   ├── produtsimages/       # High-quality product images (85+ images)
 │   ├── src/
 │   │   ├── components/      # React components
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── HeroSlider.jsx
+│   │   │   ├── CategoryGrid.jsx
+│   │   │   ├── CategoryBox.jsx
+│   │   │   ├── ProductCard.jsx
+│   │   │   ├── FeaturedDeals.jsx
+│   │   │   ├── PromoBanner.jsx
+│   │   │   ├── PromotionalBanner.jsx
+│   │   │   ├── Footer.jsx
+│   │   │   └── ProtectedRoute.jsx
 │   │   ├── pages/           # Page components
+│   │   │   ├── HomePage.jsx
+│   │   │   ├── ProductDetailPage.jsx
+│   │   │   ├── CartPage.jsx
+│   │   │   ├── CheckoutPage.jsx
+│   │   │   ├── OrdersPage.jsx
+│   │   │   ├── OrderSuccessPage.jsx
+│   │   │   ├── AuthPage.jsx
+│   │   │   ├── ProfilePage.jsx
+│   │   │   ├── SearchPage.jsx
+│   │   │   └── AdminProductUploadPage.jsx
 │   │   ├── redux/           # Redux store and slices
+│   │   │   ├── store.js
+│   │   │   └── slices/
+│   │   │       ├── authSlice.js
+│   │   │       ├── cartSlice.js
+│   │   │       └── productSlice.js
 │   │   ├── services/        # API calls
+│   │   │   └── api.js
 │   │   ├── context/         # React context
+│   │   │   └── LanguageContext.jsx
 │   │   ├── i18n/            # Internationalization
+│   │   │   └── translations.js
 │   │   ├── App.jsx
-│   │   └── main.jsx
+│   │   ├── main.jsx
+│   │   ├── index.css
+│   │   └── supabaseClient.js
 │   ├── tailwind.config.js
 │   ├── vite.config.js
-│   └── package.json
+│   ├── postcss.config.js
+│   ├── package.json
+│   └── .env (not tracked, includes Supabase keys)
 ├── backend/
 │   ├── controllers/         # Route controllers
+│   │   └── orderController.js
 │   ├── routes/              # API routes
+│   │   └── orderRoutes.js
 │   ├── middleware/          # Express middleware
+│   │   └── authMiddleware.js
 │   ├── services/            # Business logic
+│   │   └── supabaseService.js
 │   ├── index.js             # Entry point
-│   ├── db.json              # Local database
-│   └── package.json
+│   ├── db.json              # Local database (fallback)
+│   ├── package.json
+│   └── .env (not tracked, includes Supabase and port config)
 └── README.md
 ```
 
@@ -154,14 +203,34 @@ VITE_SUPABASE_KEY=your_supabase_key
 
 ## Components Overview
 
-- `Navbar` - Navigation header
-- `HeroSlider` - Featured product slider
-- `CategoryGrid` - Product category display
-- `ProductCard` - Individual product card
-- `CategoryBox` - Category box component
-- `FeaturedDeals` - Promotional deals section
-- `PromoBanner` - Banner advertisements
-- `Footer` - Footer navigation
+### Navigation & Layout
+- **Navbar** - Amazon-style navigation with location selector, search bar, account dropdown, and cart badge
+- **Footer** - Footer navigation and links
+
+### Home Page Sections
+- **HeroSlider** - 4-slide carousel featuring hero products with auto-rotation and manual navigation
+- **CategoryGrid** - 8 featured category boxes displaying products in 2x2 grids:
+  1. Get your game on (Gaming)
+  2. Shop Fashion for less (Fashion)
+  3. New home arrivals under $50 (Home)
+  4. Shop for your home essentials (Home/Essentials)
+  5. Top categories in Kitchen appliances (Kitchen)
+  6. Refresh your space (Home/Decor)
+  7. Fashion trends you like (Fashion)
+  8. Easy updates for elevated spaces (Home/Decor)
+- **CategoryBox** - Individual category component with 4-item grid layout
+
+### Product Display
+- **ProductCard** - Individual product card with image, name, price, discount badge
+- **FeaturedDeals** - Promotional featured deals section
+- **PromoBanner** - Banner advertisements
+- **PromotionalBanner** - Additional promotional sections
+
+### Product Carousels (HomePage)
+- **Popular Items** - 10 featured products (tech gadgets, home essentials)
+- **Best Sellers in Fashion** - 8 fashion and kitchen products
+- **Gaming Store** - 8 gaming products and accessories
+- **Toys for Little Ones** - 8 toy products and educational items
 
 ## Pages
 
