@@ -68,29 +68,35 @@ function Navbar() {
   };
 
   return (
-    <nav className="bg-gradient-to-b from-gray-900 to-gray-800 text-white">
+    <nav className="bg-gray-900 text-white sticky top-0 z-40 shadow-md">
       {/* Main Navbar */}
-      <div className="px-4 py-3">
+      <div className="px-4 py-3 border-b border-gray-700">
         <div className="max-w-7xl mx-auto flex justify-between items-center gap-4">
           {/* Logo */}
           <Link to="/" className="flex-shrink-0 flex items-center hover:opacity-80 transition">
-            <div className="text-2xl font-bold text-yellow-400">amazon</div>
-            <span className="text-sm text-gray-400 ml-1">.clone</span>
+            <div className="text-2xl font-bold">
+              <span className="text-yellow-400">amazon</span>
+              <span className="text-sm text-gray-400 ml-1">.clone</span>
+            </div>
           </Link>
 
           {/* Location Selector */}
-          <div ref={locationRef} className="relative flex-shrink-0">
+          <div ref={locationRef} className="relative flex-shrink-0 hidden md:block">
             <button
               onClick={() => setShowLocationDropdown(!showLocationDropdown)}
-              className="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 transition text-sm"
+              className="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-800 transition text-xs"
             >
-              <div className="text-xs">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <div className="text-left">
                 <div className="text-gray-300">{t('navbar.deliverTo')}</div>
                 <div className="font-semibold">{selectedLocation}</div>
               </div>
             </button>
             {showLocationDropdown && (
-              <div className="absolute left-0 mt-1 bg-white text-gray-800 rounded shadow-lg w-48 z-50">
+              <div className="absolute left-0 mt-1 bg-white text-gray-800 rounded shadow-lg w-56 z-50">
                 <div className="p-3 border-b text-sm font-semibold">{t('navbar.chooseLocation')}</div>
                 <div className="max-h-48 overflow-y-auto">
                   {locations.map((loc) => (
@@ -111,8 +117,8 @@ function Navbar() {
           </div>
 
           {/* Search Bar */}
-          <form onSubmit={handleSearch} className="flex-grow flex items-center gap-2 bg-yellow-400 rounded px-2 py-1 max-w-2xl">
-            <select className="bg-gray-100 text-gray-800 px-2 py-1 rounded text-xs outline-none cursor-pointer">
+          <form onSubmit={handleSearch} className="flex-grow flex items-center gap-2 bg-yellow-400 rounded-md px-2 py-2 max-w-2xl">
+            <select className="bg-white text-gray-800 px-2 py-1 rounded text-xs outline-none cursor-pointer font-medium">
               <option>{t('navbar.searchAll')}</option>
               <option>{t('navbar.searchProducts')}</option>
               <option>{t('navbar.searchCategories')}</option>
@@ -120,15 +126,17 @@ function Navbar() {
             <input
               type="text"
               placeholder={t('navbar.searchPlaceholder')}
-              className="flex-grow px-3 py-2 text-gray-900 outline-none text-sm"
+              className="flex-grow px-3 py-2 text-gray-900 outline-none text-sm bg-white"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
             <button
               type="submit"
-              className="bg-orange-500 hover:bg-orange-600 px-3 py-2 rounded transition flex items-center justify-center text-gray-800"
+              className="bg-orange-500 hover:bg-orange-600 px-4 py-2 rounded-sm transition flex items-center justify-center text-gray-800 font-semibold"
             >
-              🔍
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
             </button>
           </form>
 
@@ -159,22 +167,22 @@ function Navbar() {
           </div>
 
           {/* Account Dropdown */}
-          <div ref={accountRef} className="relative flex-shrink-0">
+          <div ref={accountRef} className="relative flex-shrink-0 hidden md:block">
             <button
               onClick={() => setShowAccountDropdown(!showAccountDropdown)}
-              className="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 transition text-sm"
+              className="flex items-center gap-1 px-3 py-2 rounded hover:bg-gray-800 transition text-xs"
             >
               <div className="text-left">
-                <div className="text-xs text-gray-300">
+                <div className="text-gray-300">
                   {t('navbar.hello')},{' '}
                   {session ? session.user.email.split('@')[0] : t('navbar.signIn')}
                 </div>
                 <div className="font-semibold">{t('navbar.accountLists')}</div>
               </div>
-              <span className="text-xs">▼</span>
+              <span className="text-xs ml-1">▼</span>
             </button>
             {showAccountDropdown && (
-              <div className="absolute right-0 mt-1 bg-white text-gray-800 rounded shadow-lg w-48 z-50">
+              <div className="absolute right-0 mt-1 bg-white text-gray-800 rounded shadow-lg w-56 z-50">
                 {session ? (
                   <>
                     <Link
@@ -182,14 +190,14 @@ function Navbar() {
                       onClick={() => setShowAccountDropdown(false)}
                       className="block px-4 py-2 hover:bg-gray-100 text-sm border-b"
                     >
-                      👤 {t('navbar.yourProfile')}
+                      {t('navbar.yourProfile')}
                     </Link>
                     <Link
                       to="/orders"
                       onClick={() => setShowAccountDropdown(false)}
                       className="block px-4 py-2 hover:bg-gray-100 text-sm border-b"
                     >
-                      📦 {t('navbar.yourOrders')}
+                      {t('navbar.yourOrders')}
                     </Link>
                     {session.user.isAdmin && (
                       <Link
@@ -197,14 +205,14 @@ function Navbar() {
                         onClick={() => setShowAccountDropdown(false)}
                         className="block px-4 py-2 hover:bg-gray-100 text-sm border-b"
                       >
-                        ⚙️ {t('navbar.adminPanel')}
+                        {t('navbar.adminPanel')}
                       </Link>
                     )}
                     <button
                       onClick={handleLogout}
                       className="block w-full text-left px-4 py-2 hover:bg-gray-100 text-sm"
                     >
-                      🚪 {t('navbar.signOut')}
+                      {t('navbar.signOut')}
                     </button>
                   </>
                 ) : (
@@ -223,10 +231,10 @@ function Navbar() {
           {/* Returns & Orders */}
           <Link
             to={session ? '/orders' : '/auth'}
-            className="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 transition text-sm flex-shrink-0"
+            className="flex items-center gap-1 px-3 py-2 rounded hover:bg-gray-800 transition text-xs flex-shrink-0 hidden md:flex"
           >
             <div className="text-left">
-              <div className="text-xs text-gray-300">{t('navbar.returns')}</div>
+              <div className="text-gray-300">{t('navbar.returns')}</div>
               <div className="font-semibold">{t('navbar.orders')}</div>
             </div>
           </Link>
@@ -234,62 +242,62 @@ function Navbar() {
           {/* Cart */}
           <Link
             to="/cart"
-            className="relative flex items-center gap-1 px-3 py-2 rounded hover:bg-gray-700 transition text-sm flex-shrink-0"
+            className="relative flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-800 transition text-xs flex-shrink-0 ml-auto md:ml-0"
           >
             <span className="text-2xl">🛒</span>
-            <div className="flex flex-col">
-              {cartItemCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-orange-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold">
-                  {cartItemCount}
-                </span>
-              )}
-              <span className="text-xs text-gray-300">{t('navbar.cart')}</span>
+            {cartItemCount > 0 && (
+              <span className="absolute -top-1 -right-1 bg-orange-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold">
+                {cartItemCount}
+              </span>
+            )}
+            <div className="text-left hidden sm:block">
+              <div className="text-gray-300 text-xs">{t('navbar.cart')}</div>
             </div>
           </Link>
         </div>
       </div>
 
       {/* Secondary Navigation */}
-      <div className="bg-gray-700 px-4 py-2">
-        <div className="max-w-7xl mx-auto flex items-center gap-6 text-sm">
+      <div className="bg-gray-800 px-4 py-2 border-b border-gray-700">
+        <div className="max-w-7xl mx-auto flex items-center gap-4 text-sm text-white">
           <button 
             onClick={() => navigate('/search')}
-            className="flex items-center gap-1 hover:text-yellow-400 transition"
+            className="flex items-center gap-1 px-3 py-1 hover:bg-gray-700 rounded transition"
           >
             ☰ {t('navbar.all')}
           </button>
           <button 
             onClick={() => navigate('/search?category=Electronics')}
-            className="hover:text-yellow-400 transition"
+            className="px-3 py-1 hover:bg-gray-700 rounded transition"
           >
             {t('navbar.electronics')}
           </button>
           <button 
             onClick={() => navigate('/search?category=Books')}
-            className="hover:text-yellow-400 transition"
+            className="px-3 py-1 hover:bg-gray-700 rounded transition"
           >
             {t('navbar.books')}
           </button>
           <button 
             onClick={() => navigate('/search?category=Home & Kitchen')}
-            className="hover:text-yellow-400 transition"
+            className="px-3 py-1 hover:bg-gray-700 rounded transition"
           >
             {t('navbar.homeKitchen')}
           </button>
           <button 
             onClick={() => navigate('/search?category=Apparel')}
-            className="hover:text-yellow-400 transition"
+            className="px-3 py-1 hover:bg-gray-700 rounded transition"
           >
             {t('navbar.apparel')}
           </button>
           <button 
             onClick={() => navigate('/search?minDiscount=20')}
-            className="hover:text-yellow-400 transition ml-auto"
+            className="px-3 py-1 hover:bg-gray-700 rounded transition ml-auto bg-red-600 hover:bg-red-700"
           >
             🎉 {t('navbar.deals')}
           </button>
           {session?.user?.isAdmin && (
-            <Link to="/admin/products" className="hover:text-yellow-400 transition font-semibold">{t('navbar.addProducts')}</Link>
+            <Link to="/admin/products" className="px-3 py-1 hover:bg-gray-700 rounded transition font-semibold">{t('navbar.addProducts')}</Link>
           )}
         </div>
       </div>
